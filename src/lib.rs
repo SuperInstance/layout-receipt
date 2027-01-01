@@ -109,7 +109,10 @@ const KNOWN_LAYOUTS: &[&str] = &[
 /// and slot map.
 pub fn canonical(arrange: &ArrangeView) -> Result<String, ReceiptError> {
     let layout = canonical_layout(&arrange.layout)?;
-    let mut out = format!("pack-layout-v1\nlayout {layout}\npad_count {}\n", arrange.pad_count);
+    let mut out = format!(
+        "pack-layout-v1\nlayout {layout}\npad_count {}\n",
+        arrange.pad_count
+    );
     out.push_str(&format!("streams {}\n", arrange.streams.len()));
     for stream in &arrange.streams {
         out.push_str(&format!(
